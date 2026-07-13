@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>clout: the launch kit for what you just shipped</title>
+<meta name="description" content="One command turns the project you just shipped into a launch kit: a captioned video in every aspect ratio, a poster, an OG card, a README GIF, and copy for every platform. Rendered on your machine." />
+<meta property="og:title" content="clout: you built it, now go get the clout" />
+<meta property="og:description" content="Turn a shipped project into a full launch kit with one command. Self-contained renderer, no cloud, no account." />
+<meta property="og:image" content="assets/og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <nav class="nav">
+    <div class="brand">/<b>clout</b></div>
+    <div class="nav-links">
+      <a href="#kit">The kit</a>
+      <a href="#how">How it works</a>
+      <a href="#why">Why it is different</a>
+      <a href="https://github.com/ATERNA-AI/clout">GitHub</a>
+    </div>
+  </nav>
+</div>
+
+<main id="main">
+  <header class="hero wrap">
+    <p class="eyebrow">Claude Code skill</p>
+    <h1>You built it. Now go get the clout.</h1>
+    <p class="sub">One command turns the project you just shipped into a launch kit: a captioned video in every aspect ratio, a poster, an OG card, a README GIF, and copy for every platform you post to. It renders on your machine. No cloud, no account.</p>
+    <div class="cmd">
+      <span class="prompt">$</span><code id="install">/plugin install clout@clout</code>
+      <button class="copy" data-copy="/plugin install clout@clout" aria-label="Copy install command">copy</button>
+    </div>
+
+    <div class="demo">
+      <div class="demo-frame">
+        <video id="demo-vid" src="assets/demo_16x9.mp4" poster="assets/poster.jpg" muted loop playsinline preload="metadata"></video>
+        <button class="mute" id="mute-btn" aria-pressed="true" aria-label="Unmute demo">sound off</button>
+      </div>
+      <p class="caption-note">This video was made by /clout, running on the demo project in this repo. Captions are burned in, because feeds autoplay muted.</p>
+    </div>
+  </header>
+
+  <section id="kit">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What one command produces</h2>
+        <p>Not a single clip. A folder you can post from all week.</p>
+      </div>
+      <div class="grid">
+        <div class="tile"><h3>The video, every way</h3><p>The master cut rendered at 9:16, 1:1, and 16:9, plus a 6 second teaser and a Discord-sized cut.</p><span class="file">videos/master_9x16.mp4</span></div>
+        <div class="tile"><h3>Burned-in captions</h3><p>Legible with the sound off, positioned to clear each platform's own UI. Plus .srt and .vtt for uploads.</p><span class="file">captions/captions.srt</span></div>
+        <div class="tile"><h3>Poster, card, and GIF</h3><p>The best frame as a poster, a 1200x630 link card, and a README GIF under 10MB.</p><span class="file">images/poster.jpg</span></div>
+        <div class="tile"><h3>Copy for six platforms</h3><p>X, LinkedIn, Hacker News, Product Hunt, Reddit, and Discord. Each written for its own room, not pasted six times.</p><span class="file">copy/hackernews.md</span></div>
+        <div class="tile"><h3>A posting playbook</h3><p>Which file goes where, and the one caveat that trips people up on each platform.</p><span class="file">playbook.md</span></div>
+        <div class="tile"><h3>A clout score</h3><p>The predicted scroll-stop score the cut had to clear before it shipped, with the teardown.</p><span class="file">clout-score.md</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How it works</h2>
+        <p>Six steps, each ending in a check that is a number or a linter, not a vibe.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><div><h3>Ground</h3><p>Read the code and build a proof ledger of what the thing actually does on screen.</p></div></div>
+        <div class="step"><span class="n">2</span><div><h3>Hook Lab</h3><p>Generate hook variants, score each on a scroll-stop rubric, keep the one that earns it.</p></div></div>
+        <div class="step"><span class="n">3</span><div><h3>Storyboard</h3><p>A sound-off-first cut, 15 to 25 seconds, with reading time and pacing enforced.</p></div></div>
+        <div class="step"><span class="n">4</span><div><h3>Compose and render</h3><p>A deterministic composition, rendered locally by headless Chrome and ffmpeg.</p></div></div>
+        <div class="step"><span class="n">5</span><div><h3>Judge</h3><p>Score the real rendered pixels. Anything under 80 gets re-cut, not shipped.</p></div></div>
+        <div class="step"><span class="n">6</span><div><h3>Ship the kit</h3><p>Every ratio, still, caption, and post, plus the playbook that tells you where to put them.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Why it is different</h2>
+        <p>Most tools give you a clip. This gives you a launch, and it holds itself to a standard.</p>
+      </div>
+      <div class="diff">
+        <div class="diff-item"><h3>It owns its renderer</h3><p>The video is drawn by headless Chrome and ffmpeg, on your machine. No proprietary service, no upload, no account.</p></div>
+        <div class="diff-item"><h3>Muted by default</h3><p>Feeds autoplay with the sound off, so the captions are burned into the frame and "reads muted" is a hard gate.</p></div>
+        <div class="diff-item"><h3>The hook is measured</h3><p>The opening is generated as several variants and scored, so the version that ships is the one that stops a thumb.</p></div>
+        <div class="diff-item"><h3>Specific, and enforced</h3><p>A linter fails generic buzzwords and hype titles before they ship. Every line has to carry a real number or a real detail.</p></div>
+        <div class="diff-item"><h3>Every aspect ratio, laid out right</h3><p>Each ratio is rendered at native size with captions positioned to clear that platform's overlays.</p></div>
+        <div class="diff-item"><h3>Clean licensing</h3><p>Audio is CC0, fetched at install, with the source recorded per run. Nothing murky gets redistributed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap" style="text-align:center">
+      <div class="section-head" style="margin:0 auto 2rem">
+        <h2 style="max-width:20ch;margin:0 auto">Run it on the thing you shipped today.</h2>
+      </div>
+      <div class="cmd">
+        <span class="prompt">$</span><code>/plugin marketplace add ATERNA-AI/clout</code>
+        <button class="copy" data-copy="/plugin marketplace add ATERNA-AI/clout" aria-label="Copy marketplace command">copy</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>&copy; 2026 ATERNA. MIT licensed.</span>
+    <span class="nav-links">
+      <a href="https://github.com/ATERNA-AI/clout">GitHub</a>
+      <a href="https://github.com/ATERNA-AI/clout#install">Install</a>
+      <a href="https://kenney.nl/">SFX by Kenney</a>
+    </span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

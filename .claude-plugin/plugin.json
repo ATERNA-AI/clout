@@ -1,0 +1,12 @@
+{
+  "name": "clout",
+  "description": "Turn the project you just shipped into a complete launch kit — a scroll-stopping, captioned video in every aspect ratio, plus poster, OG image, README GIF, and per-platform copy. Rendered locally, zero proprietary dependencies.",
+  "version": "1.0.0",
+  "author": {
+    "name": "ATERNA"
+  },
+  "homepage": "https://github.com/ATERNA-AI/clout",
+  "repository": "https://github.com/ATERNA-AI/clout",
+  "license": "MIT",
+  "keywords": ["video", "launch", "promo", "social", "captions", "ffmpeg", "skill"]
+}

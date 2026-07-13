@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Refactor Roulette — the house always wins</title>
+<style>
+  :root {
+    --bg: #0a0f0c;
+    --fg: #eafff2;
+    --muted: #6f8f7d;
+    --accent: #14b85a;      /* felt green */
+    --accent-2: #d4af37;    /* chip gold */
+    --font-display: "SF Mono", "JetBrains Mono", ui-monospace, monospace;
+    --font-body: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font-body); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 6rem 1.5rem; }
+  .kicker { font-family: var(--font-display); color: var(--accent-2); letter-spacing: .25em; text-transform: uppercase; font-size: .8rem; }
+  h1 { font-family: var(--font-display); font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1; letter-spacing: -.03em; margin: 1rem 0; }
+  .tag { font-size: 1.4rem; color: var(--muted); max-width: 40ch; }
+  .term { margin: 3rem 0; background: #05100a; border: 1px solid #12351f; border-radius: 12px; overflow: hidden; font-family: var(--font-display); }
+  .term-bar { background: #0c1f14; padding: .6rem 1rem; color: var(--muted); font-size: .8rem; }
+  .term-body { padding: 1.2rem 1.4rem; font-size: .95rem; line-height: 1.8; }
+  .term-body .p { color: var(--accent); }
+  .term-body .c { color: var(--accent-2); }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .card { border: 1px solid #12351f; border-radius: 12px; padding: 1.5rem; }
+  .card h3 { font-family: var(--font-display); color: var(--accent); font-size: 1.1rem; margin-bottom: .5rem; }
+  .card p { color: var(--muted); }
+  .cta { margin-top: 3rem; display: inline-block; background: var(--accent); color: #04120a; font-weight: 700; padding: .9rem 1.6rem; border-radius: 8px; text-decoration: none; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="kicker">🎰 Refactor Roulette</p>
+  <h1>The house<br>always wins.</h1>
+  <p class="tag">A git hook that refactors one random file in your repo every time you push. You don't pick the file. You don't pick the refactor.</p>
+
+  <div class="term" role="img" aria-label="terminal showing refactor-roulette running">
+    <div class="term-bar">~/your-repo — git push</div>
+    <div class="term-body">
+      <div><span class="p">→</span> spinning the wheel…</div>
+      <div><span class="c">🎰 landed on:</span> src/auth/session.ts</div>
+      <div><span class="c">house move:</span> extract function → validateSession()</div>
+      <div><span class="p">✓</span> committed: chore: house always wins 🎰</div>
+      <div><span class="p">✓</span> pushed. 1 file refactored. No survivors.</div>
+    </div>
+  </div>
+
+  <section class="features">
+    <div class="card"><h3>1 file per push</h3><p>Exactly one. Every time. Non-negotiable.</p></div>
+    <div class="card"><h3>--stakes low | high</h3><p>Low renames a variable. High extracts a function you'll have opinions about.</p></div>
+    <div class="card"><h3>You cannot stop it</h3><p>There is no --dry-run. There is only the wheel.</p></div>
+  </section>
+
+  <a class="cta" href="#">npm i -g refactor-roulette</a>
+</main>
+</body>
+</html>

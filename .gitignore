@@ -1,0 +1,21 @@
+# Renderer deps (installed per-machine via `npm install` in scripts/)
+node_modules/
+skills/clout/scripts/node_modules/
+package-lock.json
+skills/clout/scripts/package-lock.json
+
+# Fetched CC0 assets (pulled at install via fetch-assets.sh, not committed)
+skills/clout/assets/sfx/**/*.ogg
+skills/clout/assets/sfx/**/*.wav
+skills/clout/assets/music/*.mp3
+skills/clout/assets/CREDITS.md
+
+# Generated output
+clout-out/
+clout-out-*/
+**/frames/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db

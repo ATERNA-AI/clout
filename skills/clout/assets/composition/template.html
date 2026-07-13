@@ -1,0 +1,152 @@
+<!--
+  clout composition template.
+
+  Step 4 (Compose) copies this file into <output>/composition/index.html and
+  REWRITES the scenes for the target project — real copy, real palette, the real
+  product UI. It is a working example you adapt, not a fixed layout. Author every
+  animated value as a function of `local`/`frame` via api.interpolate.
+
+  Preview live:   open index.html?preview in a browser
+  Render:         node <skill>/scripts/render.mjs composition --output ../clout.mp4
+-->
+<meta charset="utf-8" />
+<link rel="stylesheet" href="design-tokens.css" />
+<style>
+  /* Per-project overrides go here (extracted palette + fonts). Example: */
+  :root {
+    --bg: #0b0b0f;
+    --fg: #f4f4f5;
+    --accent: #7c5cff;
+    --accent-2: #22d3ee;
+  }
+  /* Load the project's real fonts here with @font-face or a bundled woff2. */
+</style>
+
+<div id="clout-stage"></div>
+
+<script src="clout.js"></script>
+<script>
+  const { interpolate, Ease } = window.clout;
+
+  window.clout.compose({
+    fps: 30,
+    width: 1920,
+    height: 1080,
+    background: 'var(--bg)',
+
+    // Audio is optional. To add it, fetch assets first (scripts/fetch-assets.sh)
+    // then uncomment and point at real files under composition/assets/:
+    // music: { src: 'assets/music/track.mp3', volume: 0.3, from: 0 },
+
+    scenes: [
+      // 1 — HOOK. The first 2s decide everything. One idea, huge, legible muted.
+      {
+        name: 'hook',
+        duration: 2.6,
+        fadeIn: 0.0,
+        fadeOut: 0.15,
+        caption: 'You shipped it.',
+        // scene sfx example: audio: [{ src: 'assets/sfx/impact/soft.ogg', at: 0.05, volume: 0.7 }],
+        setup(root) {
+          root.innerHTML =
+            '<div style="display:flex;flex-direction:column;gap:3cqmin;align-items:center">' +
+            '<div class="clout-kicker" id="k">NOW GET THE CLOUT</div>' +
+            '<div class="clout-hero" id="h">You shipped it.</div>' +
+            '</div>';
+        },
+        render(root, local, frame, api) {
+          const h = root.querySelector('#h');
+          const k = root.querySelector('#k');
+          const rise = api.interpolate(local, [0, 12], [40, 0], { easing: Ease.outExpo });
+          const op = api.interpolate(local, [0, 8], [0, 1], { easing: Ease.outQuad });
+          h.style.transform = `translateY(${rise}px)`;
+          h.style.opacity = op;
+          k.style.opacity = api.interpolate(local, [4, 14], [0, 1], { easing: Ease.outQuad });
+        },
+      },
+
+      // 2 — SHOW THE THING. Real product UI in a device frame + one sharp claim.
+      {
+        name: 'reveal',
+        duration: 3.4,
+        crossfade: 0.25,
+        caption: 'This is the thing you made.',
+        setup(root, api) {
+          // Ratio-aware layout: stack in portrait, place side by side otherwise.
+          const portrait = api.aspect === 'portrait';
+          const wrap = portrait ? 'flex-direction:column;gap:5cqmin' : 'flex-direction:row;gap:6cqmin';
+          const devW = portrait ? '78cqmin' : '52cqmin';
+          const claimAlign = portrait ? 'center' : 'left';
+          const claimW = portrait ? '82cqmin' : '34cqmin';
+          root.innerHTML =
+            `<div style="display:flex;${wrap};align-items:center;width:100%;justify-content:center">` +
+            `<div class="clout-device" id="dev" style="width:${devW};aspect-ratio:16/10;display:flex;align-items:center;justify-content:center">` +
+            '<div class="clout-h2 clout-grad">[ real UI screenshot / recreated screen ]</div></div>' +
+            `<div style="max-width:${claimW};text-align:${claimAlign}"><div class="clout-h1" id="claim">The one line from your site that earns a reaction.</div></div>` +
+            '</div>';
+        },
+        render(root, local, frame, api) {
+          const dev = root.querySelector('#dev');
+          const claim = root.querySelector('#claim');
+          const s = api.interpolate(local, [0, 16], [0.9, 1], { easing: Ease.outBack });
+          dev.style.transform = `scale(${s})`;
+          dev.style.opacity = api.interpolate(local, [0, 10], [0, 1]);
+          claim.style.opacity = api.interpolate(local, [12, 26], [0, 1], { easing: Ease.outQuad });
+          claim.style.transform = `translateX(${api.interpolate(local, [12, 26], [24, 0], { easing: Ease.outCubic })}px)`;
+        },
+      },
+
+      // 3 — PROOF. 3 specifics stagger in one by one (sound + motion per arrival).
+      {
+        name: 'proof',
+        duration: 3.0,
+        crossfade: 0.2,
+        caption: 'Fast. Specific. Real.',
+        setup(root, api) {
+          const items = ['built in a weekend', 'zero config', 'actually works'];
+          const dir = api.aspect === 'portrait' ? 'column' : 'row';
+          root.innerHTML =
+            `<div style="display:flex;flex-direction:${dir};gap:3cqmin" id="row">` +
+            items
+              .map(
+                (t, i) =>
+                  `<div class="clout-card stat" data-i="${i}" style="min-width:24cqmin"><div class="clout-h2 clout-accent">0${i + 1}</div><div class="clout-body">${t}</div></div>`,
+              )
+              .join('') +
+            '</div>';
+        },
+        render(root, local, frame, api) {
+          const starts = api.stagger(3, 4, 8); // item i appears at frame 4 + 8i
+          root.querySelectorAll('.stat').forEach((el, i) => {
+            const s = starts[i];
+            el.style.opacity = api.interpolate(local, [s, s + 8], [0, 1], { easing: Ease.outQuad });
+            el.style.transform = `translateY(${api.interpolate(local, [s, s + 10], [26, 0], { easing: Ease.outBack })}px)`;
+          });
+        },
+      },
+
+      // 4 — OUTRO. Name slams in, tagline, hold. Any frozen frame is postable.
+      {
+        name: 'outro',
+        duration: 2.6,
+        crossfade: 0.2,
+        fadeOut: 0.0,
+        caption: 'Your Product — the tagline.',
+        setup(root) {
+          root.innerHTML =
+            '<div style="display:flex;flex-direction:column;gap:2cqmin;align-items:center">' +
+            '<div class="clout-hero clout-grad" id="name">Your Product</div>' +
+            '<div class="clout-body" id="tag">the tagline, verbatim from the site</div></div>';
+        },
+        render(root, local, frame, api) {
+          const name = root.querySelector('#name');
+          const tag = root.querySelector('#tag');
+          const s = api.interpolate(local, [0, 10], [1.15, 1], { easing: Ease.outExpo });
+          name.style.transform = `scale(${s})`;
+          name.style.opacity = api.interpolate(local, [0, 6], [0, 1]);
+          tag.style.opacity = api.interpolate(local, [10, 20], [0, 1], { easing: Ease.outQuad });
+        },
+      },
+    ],
+  });
+</script>

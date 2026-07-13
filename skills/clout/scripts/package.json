@@ -1,0 +1,27 @@
+{
+  "name": "clout-render",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-contained renderer for the /clout skill: deterministic HTML -> MP4 via headless Chrome + ffmpeg. No proprietary CLI, no cloud.",
+  "bin": {
+    "clout-render": "./render.mjs",
+    "clout-caption": "./caption.mjs",
+    "clout-make-og": "./make-og.mjs",
+    "clout-doctor": "./doctor.mjs"
+  },
+  "scripts": {
+    "doctor": "node doctor.mjs",
+    "postinstall": "node -e \"console.log('clout-render installed. If you have no Chrome, run: npx playwright install chromium')\""
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  },
+  "optionalDependencies": {
+    "puppeteer-core": "^25.3.0"
+  },
+  "comment": "Browser backend, in order of preference: Playwright (bundled Chromium, recommended) > Puppeteer > puppeteer-core + a system Chrome (set CLOUT_CHROME). `npm install` grabs playwright + puppeteer-core so it works out of the box against either a Playwright Chromium (npx playwright install chromium) or your system Chrome. ffmpeg must be on PATH.",
+  "engines": {
+    "node": ">=18"
+  }
+}

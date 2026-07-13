@@ -1,0 +1,15 @@
+{
+  "name": "clout",
+  "description": "You built it. Now go get the clout. Turn the project you just shipped into a complete, launch-ready promo kit with one command — video, captions, stills, and per-platform copy, rendered locally.",
+  "owner": {
+    "name": "ATERNA",
+    "url": "https://github.com/ATERNA-AI"
+  },
+  "plugins": [
+    {
+      "name": "clout",
+      "source": "./",
+      "description": "Turn a shipped project into a launch kit — captioned video in every ratio, poster, OG image, README GIF, and per-platform copy. Self-contained renderer, no proprietary CLI."
+    }
+  ]
+}
